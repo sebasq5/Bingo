@@ -30,7 +30,13 @@ $hostKey = sanitizeHostKey((string)($_GET['host'] ?? ''));
 if ($roomId === '') {
   $roomId = generateRoomId();
   $hostKey = generateHostKey();
-  $redirectUrl = $_SERVER['PHP_SELF'] . '?room=' . rawurlencode($roomId) . '&host=' . rawurlencode($hostKey);
+  $tabParam = '';
+  $requestedTab = strtolower((string)($_GET['tab'] ?? ''));
+  if (in_array($requestedTab, ['board', 'live'], true)) {
+    $tabParam = '&tab=' . rawurlencode($requestedTab);
+  }
+
+  $redirectUrl = $_SERVER['PHP_SELF'] . '?room=' . rawurlencode($roomId) . '&host=' . rawurlencode($hostKey) . $tabParam;
   header('Location: ' . $redirectUrl);
   exit;
 }
@@ -419,6 +425,7 @@ $defaultConfig = [
       </div>
       <div id="drawnTimeline" class="drawn-timeline"></div>
      </div>
+
     </div>
 
     <div class="mt-8 rounded-3xl p-6 glass-panel" style="box-shadow: 0 20px 36px rgba(10,12,30,0.45);">
@@ -457,6 +464,10 @@ $defaultConfig = [
     const apiUrl = 'bingo_api.php';
     const colColors = ['#e63946','#f4a261','#2a9d8f','#264653','#7b2cbf'];
     const colLetters = ['B','I','N','G','O'];
+    const initialTab = (() => {
+      const requestedTab = new URLSearchParams(window.location.search).get('tab');
+      return ['board', 'live'].includes(requestedTab) ? requestedTab : 'board';
+    })();
     let cardNumbers = [];
     let drawnNumbers = [];
     let markedCells = new Set();
@@ -743,10 +754,6 @@ $defaultConfig = [
       } catch (error) {
         console.error('No se pudo actualizar el modo Leoncito', error);
       }
-    }
-
-    function generateCard() {
-      cardNumbers = [];
     }
 
     function formatDrawValue(value) {
@@ -1070,7 +1077,7 @@ $defaultConfig = [
     updateCurrentBallFromState();
     updateStats();
     setShareLink();
-    setHistoryTab('board');
+    setHistoryTab(initialTab);
     syncRoomState();
     window.setInterval(syncRoomState, 1200);
     lucide.createIcons();
