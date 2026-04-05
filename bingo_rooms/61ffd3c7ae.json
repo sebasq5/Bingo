@@ -1,0 +1,16 @@
+{
+    "version": 2,
+    "hostKey": "9a1e3bb5fb5483201b4e1a496a1d63eb",
+    "lionFreeMode": true,
+    "drawnNumbers": [
+        11
+    ],
+    "currentBall": {
+        "type": "number",
+        "value": 11,
+        "ballLetter": "B",
+        "ballNumber": "11"
+    },
+    "statusText": "Salió: B-11",
+    "updatedAt": "2026-04-03T22:40:38+00:00"
+}

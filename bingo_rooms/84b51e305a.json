@@ -1,0 +1,20 @@
+{
+    "version": 5,
+    "hostKey": "d577688a666a28e73129d8330dbd2ab8",
+    "lionFreeMode": true,
+    "drawnNumbers": [
+        23,
+        55,
+        28,
+        57,
+        68
+    ],
+    "currentBall": {
+        "type": "number",
+        "value": 68,
+        "ballLetter": "O",
+        "ballNumber": "68"
+    },
+    "statusText": "Salió: O-68",
+    "updatedAt": "2026-04-03T22:56:05+00:00"
+}

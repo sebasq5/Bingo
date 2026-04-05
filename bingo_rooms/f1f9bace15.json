@@ -1,0 +1,22 @@
+{
+    "version": 8,
+    "hostKey": "77b1a7a1dee1f70c40927722750611b7",
+    "lionFreeMode": true,
+    "drawnNumbers": [
+        29,
+        66,
+        44,
+        33,
+        2,
+        35,
+        56
+    ],
+    "currentBall": {
+        "type": "number",
+        "value": 56,
+        "ballLetter": "G",
+        "ballNumber": "56"
+    },
+    "statusText": "Salió: G-56",
+    "updatedAt": "2026-04-03T22:28:01+00:00"
+}

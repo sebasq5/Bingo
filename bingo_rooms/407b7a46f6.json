@@ -1,0 +1,20 @@
+{
+    "version": 5,
+    "hostKey": "5bdd4cf2cd67ab57c1a2a3ebd63a8162",
+    "lionFreeMode": true,
+    "drawnNumbers": [
+        44,
+        34,
+        52,
+        73,
+        32
+    ],
+    "currentBall": {
+        "type": "number",
+        "value": 32,
+        "ballLetter": "N",
+        "ballNumber": "32"
+    },
+    "statusText": "Salió: N-32",
+    "updatedAt": "2026-04-03T22:32:51+00:00"
+}
